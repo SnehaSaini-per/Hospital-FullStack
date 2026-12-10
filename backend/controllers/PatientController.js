@@ -107,10 +107,25 @@ const login = async (req, res) => {
         });
     }
 };
-async function getprofile(req,res) {
-    
-
-
-    
+async function getprofile(req, res) {
+    try {
+        const patient = req.patient;
+        if (!patient) {
+            return res.status(404).json({ message: 'Patient not found' });
+        }
+        return res.json({
+            patient: {
+                id: patient._id,
+                fullName: patient.fullName,
+                email: patient.email,
+                phone: patient.phone,
+                dob: patient.dob,
+                gender: patient.gender,
+                address: patient.address
+            }
+        });
+    } catch (error) {
+        return res.status(500).json({ message: error.message });
+    }
 }
-module.exports = { signup, login };
+module.exports = { signup, login, getprofile };

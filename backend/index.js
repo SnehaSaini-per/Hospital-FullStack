@@ -4,6 +4,7 @@ const dotenv = require('dotenv');
 const appointmentRoutes = require('./route/AppointmentRoute');
 const connectDB = require('./config/db');
 const patientRoutes = require('./route/PatientRoute');
+const chatRoutes = require('./route/ChatRoute');
 
 dotenv.config();
 
@@ -21,6 +22,7 @@ connectDB();
 // Patient routes
 app.use('/api/patient', patientRoutes);
 app.use('/api/appointment', appointmentRoutes);
+app.use('/api/chat', chatRoutes);
 
 // Test route
 app.get('/', (req, res) => {

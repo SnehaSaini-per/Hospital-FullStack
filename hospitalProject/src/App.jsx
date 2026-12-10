@@ -9,11 +9,15 @@ import Form_book_appt from './Form_book_appt.jsx'
 import Footer from './Footer.jsx'
 import Signup from './Signup.jsx'
 import Login from './Login.jsx'
+import DrSnehaChatbot from './components/DrSnehaChatbot.jsx'
+import DrSnehaFullPage from './components/DrSnehaFullPage.jsx'
+import { DrSnehaProvider } from './context/DrSnehaContext.jsx'
 import {BrowserRouter, Routes, Route} from 'react-router-dom'
 function App() {
   return (
             <>
             <BrowserRouter>
+            <DrSnehaProvider>
             <Navbar />
            <Routes>
               <Route path='/' element={<Index/>}/> 
@@ -26,8 +30,12 @@ function App() {
               <Route path='/Form_book_appt' element={<Form_book_appt/>}/>
               <Route path='/Signup' element={<Signup/>}/>
               <Route path='/Login' element={<Login/>}/>
+              <Route path='/dr-sneha' element={<DrSnehaFullPage/>}/>
+              <Route path='/chat' element={<DrSnehaFullPage/>}/>
             </Routes>
             <Footer/>
+            <DrSnehaChatbot />
+            </DrSnehaProvider>
             </BrowserRouter>
    </>
   )
